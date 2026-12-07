@@ -1,40 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-white leading-tight">
+            Météo
+        </h2>
+    </x-slot>
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Météo Accueil</title>
-</head>
-
-<body>
-    <header>
-        <h1>Météo</h1>
-
-        <nav>
-            @guest
-                <a href="{{ route('login') }}">Se connecter</a>
-                <a href="{{ route('register') }}">Créer un compte</a>
-            @endguest
-
-            @auth
-                <span>Connecté en tant que {{ auth()->user()->name }}</span>
-
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit">Se déconnecter</button>
-                </form>
-            @endauth
-        </nav>
-    </header>
-
-    <main>
-
+    <main class="py-12 text-white">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <p>Bienvenue sur votre application météo.</p>
+            <p><a class="text-white underline" href="{{ route('weather.index') }}">Rechercher la météo d’une ville</a></p>
+        </div>
     </main>
-
-    <footer>
-
-    </footer>
-</body>
-
-</html>
+</x-app-layout>

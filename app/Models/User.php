@@ -23,6 +23,12 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    public function places(): BelongsToMany
+    {
+        return $this->belongsToMany(Place::class)
+            ->withPivot('is_favorite', 'send_forecast')
+            ->withTimestamps();
+    }
     protected function casts(): array
     {
         return [
